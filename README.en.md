@@ -17,7 +17,7 @@
 
 SoundSpace is a Windows app for customizing Discord sounds: classic TeamSpeak 3, your own WAV/MP3 files and community packs. Vencord and BetterDiscord are not required. Close the launcher after applying your sounds.
 
-## [Discord Phoenix · 4.0 beta · Windows x64](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/tag/v4.0.0-beta.1)
+## [Discord Phoenix · 4.0 beta 2 · Rust · Windows x64](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/tag/v4.0.0-beta.2)
 
 ⚠️ Enable checks in Settings for a Startup shortcut and an optional Discord launch task requiring Windows process auditing. After updates load your saved sounds, quit Discord and click Apply. No resident helper. First use downloads FFmpeg from PyPI. Modifying Discord.exe invalidates its signature and may prevent startup. Restore before uninstalling. The command below installs stable without Phoenix.
 
@@ -64,7 +64,7 @@ Uninstall through **Windows Settings → Apps → SoundSpace**. Restore Discord 
 
 ## ⚙️ Source code
 
-`Build-Launcher.ps1` builds the launcher; `Build-Installer.ps1` builds the installer using Inno Setup. `cloud-workshop/` contains the backend; `presets/` contains bundled packs. The installer includes the compiled EXE.
+Building the native launcher requires Rust MSVC x64 and Cargo. `Build-Launcher.ps1` builds the launcher; `Build-Installer.ps1` builds the installer using Inno Setup. `cloud-workshop/` contains the backend; `presets/` contains bundled packs. The installer includes the compiled EXE.
 
 The patch backs up Discord's loader and replaces sound-resource requests with local audio. Discord updates may require patch updates.
 

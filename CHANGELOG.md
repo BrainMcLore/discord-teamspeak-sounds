@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.0-beta.2 — 2026-12-13
+
+- Native Rust and egui launcher with a compact pack list, sound editor and workshop.
+- Offer optional update checks after applying Phoenix sounds. Users can decline or disable reminders.
+- Ship the Windows x64 installer and portable ZIP. Phoenix support remains experimental.
+
 ## 4.0.0-beta.1 — 2026-12-13
 
 - Experimental Rust sound replacement for Phoenix with original backups and explicit confirmation.

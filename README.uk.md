@@ -17,7 +17,7 @@
 
 SoundSpace — програма для Windows, яка змінює звуки Discord: класичний TeamSpeak 3, власні WAV/MP3 та паки спільноти. Vencord і BetterDiscord не потрібні. Після застосування лаунчер можна закрити.
 
-## [Discord Phoenix · 4.0 beta · Windows x64](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/tag/v4.0.0-beta.1)
+## [Discord Phoenix · 4.0 beta 2 · Rust · Windows x64](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/tag/v4.0.0-beta.2)
 
 ⚠️ Увімкніть перевірки в налаштуваннях. SoundSpace додасть ярлик в автозавантаження й спробує створити завдання для запуску Discord. Воно залежить від аудиту процесів Windows. Після оновлення відкрийте збережений набір, закрийте Discord і натисніть «Застосувати». Постійного процесу немає. Під час першого застосування завантажується FFmpeg з PyPI. Зміна Discord.exe порушує цифровий підпис і може завадити запуску. Перед видаленням відновіть оригінал. Команда нижче встановлює стабільну версію без Phoenix.
 
@@ -64,7 +64,7 @@ SoundSpace — програма для Windows, яка змінює звуки D
 
 ## ⚙️ Вихідний код
 
-`Build-Launcher.ps1` збирає лаунчер; `Build-Installer.ps1` — інсталятор за допомогою Inno Setup. `cloud-workshop/` містить сервер, `presets/` — вбудовані паки. Інсталятор уже містить готовий EXE.
+Для збірки нативного лаунчера потрібні Rust MSVC x64 і Cargo. `Build-Launcher.ps1` збирає лаунчер; `Build-Installer.ps1` — інсталятор за допомогою Inno Setup. `cloud-workshop/` містить сервер, `presets/` — вбудовані паки. Інсталятор уже містить готовий EXE.
 
 Патч зберігає резервну копію завантажувача Discord і замінює запити звукових ресурсів локальним аудіо. Оновлення Discord можуть вимагати оновлення патча.
 

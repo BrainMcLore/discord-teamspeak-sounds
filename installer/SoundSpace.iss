@@ -8,7 +8,7 @@
 [Setup]
 AppId={{795EBD06-51BA-48C2-9F52-C2C466478E82}
 AppName=SoundSpace
-AppVersion=4.0.0-beta.1
+AppVersion=4.0.0-beta.2
 AppPublisher=BrainMcLore
 AppPublisherURL=https://github.com/BrainMcLore/discord-teamspeak-sounds
 DefaultDirName={localappdata}\Programs\SoundSpace
@@ -16,11 +16,12 @@ DefaultGroupName=SoundSpace
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 MinVersion=10.0
+ArchitecturesAllowed=x64compatible
 WizardStyle=modern
 SetupIconFile={#PayloadDir}\launcher\assets\soundspace.ico
 UninstallDisplayIcon={app}\Discord-Sound-Launcher.exe
 OutputDir={#OutputDir}
-OutputBaseFilename=SoundSpace-Setup-v4.0.0
+OutputBaseFilename=SoundSpace-Setup-v4.0.0-beta.2
 Compression=lzma2
 SolidCompression=yes
 CloseApplications=yes
@@ -43,9 +44,6 @@ Source: "{#PayloadDir}\SoundSpace-Phoenix.exe"; DestDir: "{app}"; Flags: ignorev
 Source: "{#PayloadDir}\teamspeak-sounds.js"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadDir}\sound-assets.json"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadDir}\THIRD_PARTY_NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#PayloadDir}\launcher\Modern.xaml"; DestDir: "{app}\launcher"; Flags: ignoreversion
-Source: "{#PayloadDir}\launcher\service.json"; DestDir: "{app}\launcher"; Flags: ignoreversion
-Source: "{#PayloadDir}\launcher\assets\*"; DestDir: "{app}\launcher\assets"; Flags: ignoreversion
 Source: "{#PayloadDir}\presets\*.dspack"; DestDir: "{app}\presets"; Flags: ignoreversion
 Source: "{#PayloadDir}\sounds\*.wav"; DestDir: "{app}\sounds"; Flags: ignoreversion
 
