@@ -13,7 +13,7 @@
   <Grid.RowDefinitions><RowDefinition Height="72"/><RowDefinition Height="*"/><RowDefinition Height="76"/></Grid.RowDefinitions>
   <Border x:Name="DragBar" Background="#101012" BorderBrush="#242428" BorderThickness="0,0,0,1">
    <Grid Margin="28,0,18,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Image x:Name="BrandIcon" Width="34" Height="34"/><TextBlock Text="SOUND" FontWeight="Bold" FontSize="19" Margin="12,0,0,0" VerticalAlignment="Center"/><TextBlock Text="SPACE" FontWeight="Bold" FontSize="19" Foreground="#FF5900" VerticalAlignment="Center"/><Border Background="#232326" CornerRadius="7" Padding="7,3" Margin="14,0,0,0" VerticalAlignment="Center"><TextBlock Text="v3.0" FontSize="10" Foreground="#A0A0AC"/></Border></StackPanel>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Image x:Name="BrandIcon" Width="34" Height="34"/><TextBlock Text="SOUND" FontWeight="Bold" FontSize="19" Margin="12,0,0,0" VerticalAlignment="Center"/><TextBlock Text="SPACE" FontWeight="Bold" FontSize="19" Foreground="#FF5900" VerticalAlignment="Center"/><Border Background="#232326" CornerRadius="7" Padding="7,3" Margin="14,0,0,0" VerticalAlignment="Center"><TextBlock Text="4.0 beta" FontSize="10" Foreground="#A0A0AC"/></Border></StackPanel>
     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,22,0"><Button x:Name="LangRu" Content="RU" Padding="8,6" Background="Transparent" BorderThickness="0"/><Button x:Name="LangEn" Content="EN" Padding="8,6" Background="Transparent" BorderThickness="0"/><Button x:Name="LangUk" Content="UK" Padding="8,6" Background="Transparent" BorderThickness="0"/><Button x:Name="AccountButton" Content="Войти" Margin="16,0,0,0" Padding="16,7"/></StackPanel>
     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="MinimizeButton" Content="—" Padding="10,7" Background="Transparent" BorderThickness="0"/><Button x:Name="CloseButton" Content="✕" Padding="10,7" Background="Transparent" BorderThickness="0"/></StackPanel>
    </Grid>
@@ -52,6 +52,8 @@
      <TextBlock x:Name="SettingsTitle" Text="Настройки воркшопа" FontSize="23" FontWeight="SemiBold" Margin="0,0,0,14"/>
      <TextBlock x:Name="ServerLabel" Text="Адрес общего сервера" Foreground="#92929D"/><TextBox x:Name="ServerBox" Margin="0,8,0,14"/><Button x:Name="SaveServerButton" Content="Подключиться" HorizontalAlignment="Left" Style="{StaticResource Accent}"/>
      <TextBlock x:Name="ServerHelp" Text="После подключения облака здесь появятся паки других пользователей. Не локальный каталог и не pull request." TextWrapping="Wrap" Foreground="#92929D" Margin="0,18,0,24"/>
+     <TextBlock x:Name="ChecksInfo" Foreground="#C0C0CE" TextWrapping="Wrap" Margin="0,0,0,10"/>
+     <Button x:Name="ChecksButton" HorizontalAlignment="Left" Margin="0,0,0,20"/>
      <Button x:Name="RestoreButton" Content="Вернуть звуки Discord" HorizontalAlignment="Left" Margin="0,0,0,12"/><Button x:Name="StatusButton" Content="Диагностика" HorizontalAlignment="Left"/>
      <TextBlock Text="Журнал / Log" Foreground="#92929D" Margin="0,22,0,8"/><TextBox x:Name="LogBox" IsReadOnly="True" MinHeight="140" MaxHeight="280" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
     </StackPanel>

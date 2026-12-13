@@ -6,6 +6,40 @@ try {
  $running=@(Get-Process Discord -ErrorAction SilentlyContinue)
  foreach($process in $running) {if($process.Path){$roots+=Split-Path (Split-Path $process.Path)}}
  $roots=@($roots|Select-Object -Unique)
+ if($Mode -ne 'Status' -and $running.Count){throw 'Fully quit Discord first.'}
+ if($Mode -eq 'Apply'){
+ $soundKeys=@('mute','unmute','deafen','undeafen','user_join','user_leave','disconnect')
+ $soundManifest=@{}
+ $manifestPath=Join-Path $PackPath 'sounds.json'
+ if(Test-Path -LiteralPath $manifestPath){
+  $manifest=Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8|ConvertFrom-Json
+  foreach($property in $manifest.PSObject.Properties){
+   $key=$property.Name; $spec=$property.Value
+   if($key -notin $soundKeys -or $spec.file -notin @("$key.wav","$key.mp3")){throw 'Invalid sound pack manifest.'}
+   $mime=if($spec.file.EndsWith('.mp3')){'audio/mpeg'}else{'audio/wav'}
+   if($spec.mime -ne $mime){throw 'Invalid sound MIME type.'}
+   $soundManifest[$key]=@{file=$spec.file;mime=$mime}
+  }
+ }else{foreach($key in $soundKeys){$soundManifest[$key]=@{file="$key.wav";mime='audio/wav'}}}
+ foreach($key in $soundManifest.Keys){
+  $soundFile=Get-Item -LiteralPath (Join-Path $PackPath ('sounds\'+$soundManifest[$key].file))
+  if($soundFile.Length -gt 10MB -or $soundFile.Length -lt 12){throw "Invalid audio file size: $key"}
+ }
+ }
+ $native=@(foreach($root in $roots){
+  $settings=Join-Path $root 'launcher_settings.toml'
+  if((Test-Path -LiteralPath $settings) -and (Select-String -LiteralPath $settings -Pattern '^\s*distribution\s*=\s*"phoenix"')){
+   $build=Get-ChildItem -LiteralPath $root -Directory -Filter 'phoenix-*' | Where-Object {$_.Name -match '^phoenix-\d+\.\d+\.\d+$' -and (Test-Path (Join-Path $_.FullName 'Discord.exe'))} | Sort-Object {[version]$_.Name.Substring(8)} -Descending | Select-Object -First 1
+   if(!$build){throw 'Phoenix installation missing.'}
+   $build.FullName
+  }
+ })
+ if($native.Count){
+  if($native.Count -ne 1){throw 'Multiple Phoenix installations.'}
+  . (Join-Path $PSScriptRoot 'Phoenix.ps1')
+  Invoke-Phoenix $native[0] $Mode $soundManifest $PackPath
+  exit 0
+ }
  $versions=@(foreach($root in $roots){if(Test-Path -LiteralPath $root){Get-ChildItem -LiteralPath $root -Directory -Filter 'app-*'}})
  $versions=@($versions|Sort-Object {try{[version]($_.Name.Substring(4))}catch{[version]'0.0'}} -Descending)
  if(!$versions.Count){throw 'Discord installation not found.'}
@@ -36,23 +70,6 @@ try {
  $entries=@(Get-ChildItem -Path (Join-Path $v.FullName 'modules\discord_desktop_core-*\discord_desktop_core\index.js') -ErrorAction SilentlyContinue)
  if($entries.Count -ne 1){throw 'Cannot uniquely find Discord core. No changes made.'}
  $entry=$entries[0].FullName
- $soundKeys=@('mute','unmute','deafen','undeafen','user_join','user_leave','disconnect')
- $soundManifest=@{}
- $manifestPath=Join-Path $PackPath 'sounds.json'
- if(Test-Path -LiteralPath $manifestPath){
-  $manifest=Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8|ConvertFrom-Json
-  foreach($property in $manifest.PSObject.Properties){
-   $key=$property.Name; $spec=$property.Value
-   if($key -notin $soundKeys -or $spec.file -notin @("$key.wav","$key.mp3")){throw 'Invalid sound pack manifest.'}
-   $mime=if($spec.file.EndsWith('.mp3')){'audio/mpeg'}else{'audio/wav'}
-   if($spec.mime -ne $mime){throw 'Invalid sound MIME type.'}
-   $soundManifest[$key]=@{file=$spec.file;mime=$mime}
-  }
- }else{foreach($key in $soundKeys){$soundManifest[$key]=@{file="$key.wav";mime='audio/wav'}}}
- foreach($key in $soundManifest.Keys){
-  $soundFile=Get-Item -LiteralPath (Join-Path $PackPath ('sounds\'+$soundManifest[$key].file))
-  if($soundFile.Length -gt 10MB -or $soundFile.Length -lt 12){throw "Invalid audio file size: $key"}
- }
  $assetMap=@{}
  $bundledMap=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'sound-assets.json') -Raw|ConvertFrom-Json
  foreach($property in $bundledMap.PSObject.Properties){$assetMap[$property.Name]=$property.Value}

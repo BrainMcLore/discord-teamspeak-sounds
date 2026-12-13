@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.0-beta.1 — 2026-12-13
+
+- Experimental Rust sound replacement for Phoenix with original backups and explicit confirmation.
+- Optional sign-in and Discord launch checks offer the last applied selection after updates.
+- Build with 64-bit Rust MSVC, .NET Framework and Inno Setup 6. First Phoenix apply downloads FFmpeg from PyPI and verifies SHA-256.
+
 ## 3.0.1 — 2026-10-28
 
 - Make the EXE installer the primary download, with folder selection and an optional desktop shortcut.

@@ -17,6 +17,10 @@
 
 SoundSpace — програма для Windows, яка змінює звуки Discord: класичний TeamSpeak 3, власні WAV/MP3 та паки спільноти. Vencord і BetterDiscord не потрібні. Після застосування лаунчер можна закрити.
 
+## [Discord Phoenix · 4.0 beta · Windows x64](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/tag/v4.0.0-beta.1)
+
+⚠️ Увімкніть перевірки в налаштуваннях. SoundSpace додасть ярлик в автозавантаження й спробує створити завдання для запуску Discord. Воно залежить від аудиту процесів Windows. Після оновлення відкрийте збережений набір, закрийте Discord і натисніть «Застосувати». Постійного процесу немає. Під час першого застосування завантажується FFmpeg з PyPI. Зміна Discord.exe порушує цифровий підпис і може завадити запуску. Перед видаленням відновіть оригінал. Команда нижче встановлює стабільну версію без Phoenix.
+
 ## 🚀 Встановлення
 
 1. **[Завантажте інсталятор v3.0.1](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/download/v3.0.1/SoundSpace-Setup-v3.0.1.exe)**.

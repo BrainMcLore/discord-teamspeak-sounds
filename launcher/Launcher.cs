@@ -15,8 +15,8 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 [assembly:System.Reflection.AssemblyTitle("Discord Sound Launcher")]
-[assembly:System.Reflection.AssemblyVersion("3.0.1.0")]
-[assembly:System.Reflection.AssemblyFileVersion("3.0.1.0")]
+[assembly:System.Reflection.AssemblyVersion("4.0.0.0")]
+[assembly:System.Reflection.AssemblyFileVersion("4.0.0.0")]
 
 namespace DiscordSoundLauncher {
  public sealed class SoundSpec { public string File; public string Mime; }
@@ -89,6 +89,8 @@ namespace DiscordSoundLauncher {
  }
  public static class Program {
   [STAThread] public static int Main(string[] args){
+   if(args.Length==1 && args[0]=="--remove-checks"){try{ModernLauncher.DisableChecks();return 0;}catch{return 1;}}
+   if(args.Length==1 && args[0]=="--check-phoenix"){try{if(!ModernLauncher.NeedsCheck())return 0;}catch{return 1;}}
    Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
    if(args.Length==2&&args[0]=="--validate-pack"){try{Packs.Import(args[1]);return 0;}catch{return 1;}}
    new System.Windows.Application().Run(new ModernLauncher().Window);return 0;

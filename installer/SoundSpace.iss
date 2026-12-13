@@ -1,4 +1,4 @@
-#ifndef PayloadDir
+﻿#ifndef PayloadDir
   #error PayloadDir must point to a built application directory
 #endif
 #ifndef OutputDir
@@ -8,7 +8,7 @@
 [Setup]
 AppId={{795EBD06-51BA-48C2-9F52-C2C466478E82}
 AppName=SoundSpace
-AppVersion=3.0.1
+AppVersion=4.0.0-beta.1
 AppPublisher=BrainMcLore
 AppPublisherURL=https://github.com/BrainMcLore/discord-teamspeak-sounds
 DefaultDirName={localappdata}\Programs\SoundSpace
@@ -20,7 +20,7 @@ WizardStyle=modern
 SetupIconFile={#PayloadDir}\launcher\assets\soundspace.ico
 UninstallDisplayIcon={app}\Discord-Sound-Launcher.exe
 OutputDir={#OutputDir}
-OutputBaseFilename=SoundSpace-Setup-v3.0.1
+OutputBaseFilename=SoundSpace-Setup-v4.0.0
 Compression=lzma2
 SolidCompression=yes
 CloseApplications=yes
@@ -38,6 +38,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "{#PayloadDir}\Discord-Sound-Launcher.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadDir}\Manage-Sounds.ps1"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#PayloadDir}\Phoenix.ps1"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#PayloadDir}\SoundSpace-Phoenix.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadDir}\teamspeak-sounds.js"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadDir}\sound-assets.json"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadDir}\THIRD_PARTY_NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
@@ -50,6 +52,9 @@ Source: "{#PayloadDir}\sounds\*.wav"; DestDir: "{app}\sounds"; Flags: ignorevers
 [Icons]
 Name: "{userprograms}\SoundSpace"; Filename: "{app}\Discord-Sound-Launcher.exe"; WorkingDir: "{app}"
 Name: "{userdesktop}\SoundSpace"; Filename: "{app}\Discord-Sound-Launcher.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+
+[UninstallRun]
+Filename: "{app}\Discord-Sound-Launcher.exe"; Parameters: "--remove-checks"; Flags: waituntilterminated; RunOnceId: "RemoveSoundSpaceChecks"
 
 [Run]
 Filename: "{app}\Discord-Sound-Launcher.exe"; Description: "{cm:LaunchProgram,SoundSpace}"; Flags: nowait postinstall skipifsilent
