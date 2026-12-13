@@ -2783,7 +2783,7 @@ dependencies = [
 
 [[package]]
 name = "soundspace"
-version = "4.0.0-beta.2"
+version = "4.0.0"
 dependencies = [
  "anyhow",
  "base64",

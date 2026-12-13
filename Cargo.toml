@@ -1,6 +1,6 @@
 [package]
 name = "soundspace"
-version = "4.0.0-beta.2"
+version = "4.0.0"
 edition = "2021"
 [dependencies]
 eframe = {version="0.31", default-features=false, features=["glow","default_fonts"]}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.0.0 — 2026-12-13
+
+- Promote the tested Beta 2 launcher and Phoenix binaries to stable.
+- Publish the Windows x64 installer and portable package with SHA-256 checksums for PowerShell.
+
 ## 4.0.0-beta.2 — 2026-12-13
 
 - Native Rust and egui launcher with a compact pack list, sound editor and workshop.

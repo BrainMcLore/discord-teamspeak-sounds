@@ -16,7 +16,7 @@ foreach ($name in @('Manage-Sounds.ps1','Phoenix.ps1','teamspeak-sounds.js','sou
 }
 & $Compiler ('/DPayloadDir='+$stage) ('/DOutputDir='+$Destination) (Join-Path $PSScriptRoot 'installer\SoundSpace.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
-$setup=Join-Path $Destination 'SoundSpace-Setup-v4.0.0-beta.2.exe'
+$setup=Join-Path $Destination 'SoundSpace-Setup-v4.0.0.exe'
 $hash=(Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
-[IO.File]::WriteAllText((Join-Path $Destination 'SoundSpace-Setup-v4.0.0-beta.2.sha256'),($hash+'  '+[IO.Path]::GetFileName($setup)+[Environment]::NewLine),[Text.Encoding]::ASCII)
+[IO.File]::WriteAllText((Join-Path $Destination 'SoundSpace-Setup-v4.0.0.sha256'),($hash+'  '+[IO.Path]::GetFileName($setup)+[Environment]::NewLine),[Text.Encoding]::ASCII)
 Write-Host $setup

@@ -17,17 +17,17 @@
 
 SoundSpace is a Windows app for customizing Discord sounds: classic TeamSpeak 3, your own WAV/MP3 files and community packs. Vencord and BetterDiscord are not required. Close the launcher after applying your sounds.
 
-## [Discord Phoenix · 4.0 beta 2 · Rust · Windows x64](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/tag/v4.0.0-beta.2)
+## [Discord Phoenix · 4.0.0 · Rust · Windows x64](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/tag/v4.0.0)
 
-⚠️ Enable checks in Settings for a Startup shortcut and an optional Discord launch task requiring Windows process auditing. After updates load your saved sounds, quit Discord and click Apply. No resident helper. First use downloads FFmpeg from PyPI. Modifying Discord.exe invalidates its signature and may prevent startup. Restore before uninstalling. The command below installs stable without Phoenix.
+⚠️ Enable checks in Settings for a Startup shortcut and an optional Discord launch task requiring Windows process auditing. After updates load your saved sounds, quit Discord and click Apply. No resident helper. First use downloads FFmpeg from PyPI. Modifying Discord.exe invalidates its signature and may prevent startup. Restore before uninstalling.
 
 ## 🚀 Installation
 
-1. **[Download the v3.0.1 installer](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/download/v3.0.1/SoundSpace-Setup-v3.0.1.exe)**.
+1. **[Download the v4.0.0 installer](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/download/v4.0.0/SoundSpace-Setup-v4.0.0.exe)**.
 2. Choose a folder and optionally enable **Create a desktop shortcut**.
 3. Open SoundSpace from the Start menu or desktop.
 
-Requires Windows 10/11 and .NET Framework 4.8. Installs for the current user.
+Requires Windows 10/11 x64. Installs for the current user.
 
 ### One PowerShell command
 
@@ -37,7 +37,7 @@ Requires Windows 10/11 and .NET Framework 4.8. Installs for the current user.
 
 Downloads the installer, verifies SHA256 and opens the wizard with folder and shortcut options.
 
-The **[portable ZIP v3.0.0](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/tag/v3.0.0)** is available separately. Extract everything and open `Discord-Sound-Launcher.exe`. Add `-Portable` to the PowerShell command to download it; `-Apply` applies classic sounds without the launcher.
+The **[portable ZIP v4.0.0](https://github.com/BrainMcLore/discord-teamspeak-sounds/releases/tag/v4.0.0)** is available separately. Extract everything and open `Discord-Sound-Launcher.exe`. Add `-Portable` to the PowerShell command to download it; `-Apply` applies classic sounds without the launcher.
 
 ## 🎧 Your sounds
 
@@ -50,9 +50,9 @@ Seven events: microphone mute/unmute, headphones deafen/undeafen, participant jo
 
 ## 🌍 Workshop
 
-Use **Discover** to search titles or authors, filter categories, preview and download packs. The shared server is already configured.
+Use **Workshop** to search titles or authors, filter categories, preview and download packs. The shared server is already configured.
 
-Sign in with **GitHub** or **email + password** to publish. Email verification is required; password reset and verification resend are available on the sign-in screen. Build a collection and choose **Share a pack**. Delete your own publications under **My uploads**.
+Sign in with **GitHub** or **email + password** to publish. Email verification is required; password reset and verification resend are available on the sign-in screen. Build a collection and choose **Share**. Delete your own publications under **My uploads**.
 
 Cloud limits: **8 MB per pack**, **64 MB per account**, **512 MB for the shared catalog**. Only share audio you have permission to distribute.
 
@@ -66,7 +66,7 @@ Uninstall through **Windows Settings → Apps → SoundSpace**. Restore Discord 
 
 Building the native launcher requires Rust MSVC x64 and Cargo. `Build-Launcher.ps1` builds the launcher; `Build-Installer.ps1` builds the installer using Inno Setup. `cloud-workshop/` contains the backend; `presets/` contains bundled packs. The installer includes the compiled EXE.
 
-The patch backs up Discord's loader and replaces sound-resource requests with local audio. Discord updates may require patch updates.
+On Electron, the patch backs up Discord's loader and replaces sound-resource requests with local audio. Discord updates may require patch updates.
 
 ## 🎵 TeamSpeak audio
 

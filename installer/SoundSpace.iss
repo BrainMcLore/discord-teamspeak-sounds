@@ -8,7 +8,7 @@
 [Setup]
 AppId={{795EBD06-51BA-48C2-9F52-C2C466478E82}
 AppName=SoundSpace
-AppVersion=4.0.0-beta.2
+AppVersion=4.0.0
 AppPublisher=BrainMcLore
 AppPublisherURL=https://github.com/BrainMcLore/discord-teamspeak-sounds
 DefaultDirName={localappdata}\Programs\SoundSpace
@@ -21,7 +21,7 @@ WizardStyle=modern
 SetupIconFile={#PayloadDir}\launcher\assets\soundspace.ico
 UninstallDisplayIcon={app}\Discord-Sound-Launcher.exe
 OutputDir={#OutputDir}
-OutputBaseFilename=SoundSpace-Setup-v4.0.0-beta.2
+OutputBaseFilename=SoundSpace-Setup-v4.0.0
 Compression=lzma2
 SolidCompression=yes
 CloseApplications=yes
